@@ -1,0 +1,39 @@
+%% main.tex — 成大博士論文範本主檔
+%% 編譯：latexmk main.tex   （或 xelatex → biber → xelatex → xelatex）
+%%
+%% 語言選項：english（預設，校方原則博士論文以英文撰寫）或 chinese
+%% 學位選項：doctor（預設）或 master
+%% 加上 draft 可顯示版面框線檢查邊界
+\documentclass[english,doctor]{ncku-thesis}
+
+\usepackage{tikz}
+\addbibresource{references.bib}
+
+\input{thesis-info}               % 論文資料：請到 thesis-info.tex 填寫
+
+\begin{document}
+
+\makecover                          % 封面／書名頁
+\makeapproval                       % 第二頁：學位考試合格證明（放 frontmatter/approval.pdf）
+
+\frontmatter
+\input{frontmatter/abstract-zh}     % 中文摘要
+%\input{frontmatter/extended-abstract} % 以中文撰寫者必附：英文延伸摘要（800–1200字），放在中文摘要之後
+\input{frontmatter/abstract-en}     % 英文摘要
+\input{frontmatter/acknowledgements}
+\makelists                          % 目錄、表目錄、圖目錄（校方規定的次序）
+\input{frontmatter/symbols}         % 符號說明
+
+\mainmatter
+\input{chapters/ch1-introduction}
+\input{chapters/ch2-methods}
+\input{chapters/ch3-results}
+\input{chapters/ch4-conclusion}
+
+\backmatter
+\makebibliography                   % 參考文獻（依作者姓氏、年代排序）
+
+\appendix
+\input{appendix/appendixA}
+
+\end{document}

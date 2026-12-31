@@ -1,0 +1,47 @@
+%% spine.tex — 書背（精裝本給印刷廠用）
+%% 格式規範第八點：書背印註 校名、系（所、學位學程）別、題目、作者姓名、學年度（學位考試通過學年度）
+%% 書背寬度依論文厚度而定，請先問印刷廠，再改 \spinewidth。
+%% 書背依規定印 校名、學位學程、題目、作者、學年度 五項。
+%% 博士論文精裝為黑底白字；這裡輸出白底黑字的版面稿，顏色由印刷廠處理。
+\documentclass{article}
+\newlength\spinewidth \setlength\spinewidth{20mm}   % ← 依印刷廠告知的書背寬度修改
+\usepackage[paperwidth=\spinewidth,paperheight=297mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{zhnumber}
+\IfFontExistsTF{DFKai-SB}{\setCJKmainfont{DFKai-SB}}
+  {\IfFontExistsTF{BiauKai}{\setCJKmainfont{BiauKai}}{\setCJKmainfont{AR PL UKai TW}}}
+\pagestyle{empty}
+%% 共用 thesis-info.tex 的指令
+\makeatletter
+\def\ncku@set#1{\expandafter\newcommand\csname #1\endcsname[1]{\expandafter\def\csname s@#1\endcsname{##1}}}
+\ncku@set{titlezh}\ncku@set{titleen}\ncku@set{authorzh}\ncku@set{authoren}
+\ncku@set{advisorzh}\ncku@set{advisoren}\ncku@set{collegezh}\ncku@set{collegeen}
+\ncku@set{departmentzh}\ncku@set{departmenten}\ncku@set{keywordszh}\ncku@set{keywordsen}
+\newcounter{y}\newcounter{m}
+\newcommand\defensedate[2]{\setcounter{y}{#1}\setcounter{m}{#2}}
+\newcommand\acyear{\zhnumber{\ifnum\value{m}>7 \the\numexpr\value{y}-1911\relax
+  \else\the\numexpr\value{y}-1912\relax\fi}}
+%% 直書：寬 1.1em 的盒子讓中文一字一行
+\newcommand\vtext[2][14pt]{\parbox[t]{1.1em}{\centering\fontsize{#1}{1.08\dimexpr#1\relax}\selectfont#2}}
+%% 題目太長放不下時，把這個字級調小（例如 10pt）
+\newcommand\spinetitlesize{11pt}
+\makeatother
+\input{thesis-info}
+\begin{document}
+\makeatletter
+\centering
+\vbox to 297mm{%
+  \vspace*{15mm}
+  \vtext[14pt]{國立成功大學}\par
+  \vspace{6mm}
+  \vtext[11pt]{\s@departmentzh}\par
+  \vspace{6mm}
+  \vtext[\spinetitlesize]{\s@titlezh}\par
+  \vfill
+  \vtext[12pt]{\s@authorzh}\par
+  \vspace{6mm}
+  \vtext[11pt]{\acyear 學年度}\par
+  \vspace*{15mm}}
+\makeatother
+\end{document}

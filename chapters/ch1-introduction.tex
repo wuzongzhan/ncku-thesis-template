@@ -1,0 +1,51 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{How to use this template}
+This chapter shows the elements most dissertations need. Put the title, names and other metadata in \texttt{thesis-info.tex}, write each chapter in its own file under \texttt{chapters/}, and compile with \texttt{latexmk}. The page layout, the order of the front matter and the cover follow the NCKU format guidelines~\cite{ncku2021format}; items the guidelines leave open, such as the body font size and line spacing, follow common practice and are marked in \texttt{ncku-thesis.cls}.
+
+\section{Background}
+GaN high-electron-mobility transistors (HEMTs) rely on a two-dimensional electron gas formed at the AlGaN/GaN interface by spontaneous and piezoelectric polarization~\cite{ambacher1999,mishra2002}. Device physics background can be found in standard texts~\cite{sze2007}. Equations are numbered by chapter, as in \eqref{eq:ns}:
+\begin{equation}
+  n_{\mathrm{s}} = \frac{\sigma_{\mathrm{pol}}}{q} - \frac{\varepsilon}{q\,d}\left(\phi_{\mathrm{B}} + \frac{E_{\mathrm{F}} - \Delta E_{\mathrm{C}}}{q}\right).
+  \label{eq:ns}
+\end{equation}
+
+\section{Figures}
+Figure captions go below the figure, and table captions go above the table. Figure~\ref{fig:stack} is drawn with TikZ; for a measured plot, use \verb|\includegraphics{figures/name.pdf}|.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+    \fill[gray!15] (0,0) rectangle (8,1.2);   \node at (4,0.6) {GaN buffer};
+    \fill[gray!35] (0,1.2) rectangle (8,1.7); \node at (4,1.45) {AlGaN barrier};
+    \draw[dashed,thick] (0,1.2) -- (8,1.2);   \node[right] at (8,1.2) {2DEG};
+    \fill[gray!55] (2.8,1.7) rectangle (5.2,2.2); \node at (4,1.95) {Gate oxide};
+    \fill[gray!80] (3.1,2.2) rectangle (4.9,2.8); \node[white] at (4,2.5) {Gate};
+    \fill[gray!70] (0.4,1.7) rectangle (1.8,2.3); \node[white] at (1.1,2.0) {S};
+    \fill[gray!70] (6.2,1.7) rectangle (7.6,2.3); \node[white] at (6.9,2.0) {D};
+  \end{tikzpicture}
+  \caption{Schematic cross-section of a metal-insulator-semiconductor HEMT (example figure).}
+  \label{fig:stack}
+\end{figure}
+
+\section{Tables}
+Table~\ref{tab:materials} uses \texttt{booktabs} and \texttt{siunitx} for aligned numbers.
+
+\begin{table}[htbp]
+  \caption{Approximate material parameters at room temperature (example values).}
+  \label{tab:materials}
+  \centering
+  \begin{tabular}{lS[table-format=1.2]S[table-format=4.0]}
+    \toprule
+    Material & {$E_{\mathrm{g}}$ (\si{\electronvolt})} & {$\mu_{\mathrm{n}}$ (\si{\centi\metre\squared\per\volt\per\second})} \\
+    \midrule
+    Si   & 1.12 & 1400 \\
+    GaAs & 1.42 & 8500 \\
+    GaN  & 3.40 & 1000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Organization of this dissertation}
+Chapter~\ref{ch:methods} describes the methods, Chapter~\ref{ch:results} presents the results, and Chapter~\ref{ch:conclusion} concludes. Supplementary data are in Appendix~\ref{app:supp}.
